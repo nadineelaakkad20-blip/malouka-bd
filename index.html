@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Birthday Surprise</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Fonts élégantes Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <!-- Confetti library pour l'effet de date -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+
+  <!-- ÉTAPE 1: Clavier Passcode + Polaroid -->
+  <section id="step-passcode" class="step active">
+    <div class="passcode-container">
+      <div class="polaroid-card">
+        <div class="polaroid-img">
+          <!-- Remplace l'URL de l'image par ta propre photo -->
+          <img src="images/malak4lun.jpeg" alt="Birthday Photo">
+        </div>
+        <p class="polaroid-text">Happy Birthday Maloukati ❤️</p>
+      </div>
+
+      <div class="keypad-card">
+        <div class="lock-icon">🔒</div>
+        <h2>ENTER A PASSCODE</h2>
+        <div class="dots-display">
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+        </div>
+        <div class="keypad">
+          <button onclick="pressKey('1')">1</button>
+          <button onclick="pressKey('2')">2</button>
+          <button onclick="pressKey('3')">3</button>
+          <button onclick="pressKey('4')">4</button>
+          <button onclick="pressKey('5')">5</button>
+          <button onclick="pressKey('6')">6</button>
+          <button onclick="pressKey('7')">7</button>
+          <button onclick="pressKey('8')">8</button>
+          <button onclick="pressKey('9')">9</button>
+          <button onclick="clearKeypad()">C</button>
+          <button onclick="pressKey('0')">0</button>
+          <button onclick="deleteKey()">⌫</button>
+        </div>
+        <p class="hint-text">Indice: Essaie le code <b>0912</b></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ÉTAPE 2: Affichage Date + Confettis -->
+  <section id="step-date" class="step">
+    <div class="date-display">
+      <h1>09/12/04</h1>
+    </div>
+  </section>
+
+  <!-- ÉTAPE 3: Écran de Chargement Cute -->
+  <section id="step-loading" class="step">
+    <div class="loading-box">
+      <div class="kaomoji-left">(⁠͡⁠°⁠¾⁠͡⁠°⁠)</div>
+      <div class="loading-content">
+        <h3>Hey sister! 👋</h3>
+        <div class="cake-emoji">🎂</div>
+        <p>Loading your birthday surprise...</p>
+        <div class="progress-bar-container">
+          <div id="progress-bar" class="progress-bar"></div>
+        </div>
+      </div>
+      <div class="kaomoji-right">(⁠¬⁠_⁠¬⁠)</div>
+    </div>
+  </section>
+
+  <!-- ÉTAPE 4: Enveloppe à Ouvrir -->
+  <section id="step-envelope" class="step">
+    <div class="card-wrapper">
+      <h2>Happy Birthday to the best sister ever</h2>
+      <div class="envelope" onclick="openEnvelope()">
+        <div class="envelope-flap"></div>
+        <div class="envelope-seal">✨</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ÉTAPE 5: Banner Hero + Bouton -->
+  <section id="step-hero" class="step">
+    <div class="hero-bg">
+      <div class="hero-overlay">
+        <h2>09 • 12 • 04</h2>
+        <h1>Happy Birthday MALAK! 🎉</h1>
+        <p>I hope this little gift will make you happy 💖<br><em>This gift is like our love – thoughtful, unique, and meant just for you.</em></p>
+        <button class="btn-read" onclick="showLetter()">✉️ READ YOUR LETTER</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ÉTAPE 6: Lettre Personnalisée + Photos -->
+  <section id="step-letter" class="step">
+    <div class="letter-layout">
+      <div class="paper-letter">
+        <h3>HAPPY<br>Birthday</h3>
+        <p>My sister, you are the best person in my life. You've always stand beside me,supporting me, and guiding me to the lights. I love you beyond measure. You are the reason I smile everyday. I am really glad to have you in my life! Remember: YOUR SISTER WILL ALWAYS BE BY YOUR SIDE, ENCOURAGING YOU, AND OFC SPENDING YOUR MONEY WITH YOU. I love you more than words can describe!</p>
+        <p>Happy Birthday My baby, I wish you a year full of positivity, success, and money so we can travel the world together!</p>
+        <p>I promise to always stand beside you, support you, and celebrate every little and big achievement of your life. Thank you for being my happiness, my safe place, and one of the best things that god gives me.</p>
+        <p class="signature">I love you ❤️</p>
+
+        <button class="next-surprise-btn" onclick="goToWish()">Tap here for a surprise ➜</button>
+      </div>
+
+      <div class="photo-column">
+        <img src="images/malak11enfance.jpeg" alt="Memory 1">
+        <img src="images/malak18asilah.jpeg" alt="Memory 2">
+        <img src="images/malak3hotel.jpeg" alt="Memory 3">
+        <img src="images/malak10valencia.jpeg" alt="Memory 4">
+        <img src="images/malak5caf.jpeg" alt="Memory 5">
+      </div>
+    </div>
+  </section>
+
+  <!-- ÉTAPE 7: Gâteau / Fais un Vœu -->
+  <section id="step-wish" class="step">
+    <div class="wish-container">
+      <h2>✨ Make a Wish ✨</h2>
+      <div class="cake" onclick="blowCandles()">
+        <div class="candle candle-1">
+          <div class="flame" id="flame1"></div>
+        </div>
+        <div class="candle candle-2">
+          <div class="flame" id="flame2"></div>
+        </div>
+        <div class="candle candle-3">
+          <div class="flame" id="flame3"></div>
+        </div>
+        <div class="cake-top"></div>
+        <div class="cake-bottom"></div>
+      </div>
+      <p id="wish-instruction">Clique sur le gâteau pour souffler les bougies ! 🎂</p>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>

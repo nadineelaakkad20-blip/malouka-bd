@@ -1,0 +1,800 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: #922b37; /* Rouge velours élégant */
+  color: #ffffff;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* Sections Multi-étapes */
+.step {
+  display: none;
+  min-height: 100vh;
+  width: 100vw;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  animation: fadeIn 0.8s ease-in-out forwards;
+}
+
+.step.active {
+  display: flex;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.98); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* ÉTAPE 1 : Passcode & Polaroid */
+.passcode-container {
+  display: flex;
+  gap: 50px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding: 20px;
+}
+
+.polaroid-card {
+  background: white;
+  padding: 15px 15px 25px 15px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+  transform: rotate(-4deg);
+  border-radius: 4px;
+  text-align: center;
+  color: #333;
+}
+
+.polaroid-img img {
+  width: 250px;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 2px;
+}
+
+.polaroid-text {
+  font-family: 'Dancing Script', cursive;
+  font-size: 1.6rem;
+  margin-top: 15px;
+  color: #b22222;
+}
+
+.keypad-card {
+  text-align: center;
+  background: rgba(0, 0, 0, 0.15);
+  padding: 30px;
+  border-radius: 20px;
+  backdrop-filter: blur(5px);
+}
+
+.lock-icon {
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.keypad-card h2 {
+  font-size: 0.9rem;
+  letter-spacing: 5cm;
+  margin-bottom: 15px;
+  opacity: 0.9;
+}
+
+.dots-display {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.dots-display .dot {
+  width: 16px;
+  height: 16px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  transition: background 0.2s;
+}
+
+.dots-display .dot.filled {
+  background: #fff;
+}
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  max-width: 240px;
+  margin: 0 auto;
+}
+
+.keypad button {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  font-size: 1.4rem;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.keypad button:active {
+  transform: scale(0.9);
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.hint-text {
+  margin-top: 20px;
+  font-size: 0.8rem;
+  opacity: 0.7;
+}
+
+/* ÉTAPE 2 : Date */
+.date-display h1 {
+  font-size: 5rem;
+  letter-spacing: 5px;
+  font-family: 'Poppins', sans-serif;
+  text-shadow: 0 0 20px rgba(255,255,255,0.5);
+}
+
+/* ÉTAPE 3 : Loading */
+#step-loading {
+  background: #fbf5f3;
+  color: #5a3e3e;
+}
+
+.loading-box {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  text-align: center;
+}
+
+.loading-content h3 {
+  font-family: 'Dancing Script', cursive;
+  font-size: 2rem;
+}
+
+.cake-emoji {
+  font-size: 3rem;
+  margin: 15px 0;
+}
+
+.progress-bar-container {
+  width: 250px;
+  height: 10px;
+  background: #e0d0d0;
+  border-radius: 5px;
+  overflow: hidden;
+  margin-top: 15px;
+}
+
+.progress-bar {
+  width: 0%;
+  height: 100%;
+  background: #8b263e;
+  transition: width 0.1s ease;
+}
+
+/* ÉTAPE 4 : Enveloppe */
+.card-wrapper h2 {
+  font-family: 'Dancing Script', cursive;
+  font-size: 3rem;
+  margin-bottom: 30px;
+}
+
+.envelope {
+  width: 1000px;
+  height: 700px;
+  background: #460e16;
+  position: relative;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+  transition: transform 0.3s;.envelope {
+  width: 220px;
+  height: 140px;
+  background: #7a1f2b;
+  position: relative;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+  
+  /* --- AJOUTE OU MODIFIE CETTE LIGNE --- */
+  transform: scale(1.5); /* 1.5 = +50% plus grand (tu peux tester 1.3, 1.8, 2, etc.) */
+  transition: transform 0.3s;
+}
+
+/* Pour garder l'effet de survol (hover) fluide */
+.envelope:hover {
+  transform: scale(1.55) translateY(-5px);
+}
+}
+
+.envelope:hover {
+  transform: translateY(-5px);
+}
+
+.envelope-seal {
+  width: 45px;
+  height: 45px;
+  background: #d4af37;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+/* ÉTAPE 5 : Hero Section */
+.hero-bg {
+  width: 100vw;
+  height: 100vh;
+  background: url('https://images.unsplash.com/photo-1518199266791-5375a83190b7?q=80&w=1200&auto=format&fit=crop') center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.hero-overlay {
+  background: rgba(0, 0, 0, 0.5);
+  padding: 40px;
+  border-radius: 15px;
+  text-align: center;
+  max-width: 600px;
+}
+
+.hero-overlay h1 {
+  font-family: 'Dancing Script', cursive;
+  font-size: 3.5rem;
+  margin: 10px 0;
+}
+
+.btn-read {
+  margin-top: 25px;
+  padding: 12px 25px;
+  border: none;
+  background: #ffffff;
+  color: #333;
+  font-weight: 600;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-read:hover {
+  background: #ffd700;
+}
+
+/* ÉTAPE 6 : Lettre & Galerie */
+.letter-layout {
+  display: flex;
+  gap: 30px;
+  max-width: 900px;
+  padding: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.paper-letter {
+  background: #fff8f0;
+  color: #4a3525;
+  padding: 30px;
+  border-radius: 8px;
+  flex: 1;
+  min-width: 300px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+  font-family: 'Dancing Script', cursive;
+  font-size: 1.4rem;
+  line-height: 1.6;
+}
+
+.paper-letter h3 {
+  font-size: 2.2rem;
+  text-align: center;
+  color: #8b263e;
+  margin-bottom: 20px;
+}
+
+.next-surprise-btn {
+  display: block;
+  margin: 20px auto 0 auto;
+  background: #8b263e;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 20px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.photo-column {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.photo-column img {
+  width: 180px;
+  height: 130px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 4px solid #fff;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* ÉTAPE 7 : Gâteau & Bougies */
+#step-wish {
+  background: #111;
+}
+
+.wish-container {
+  text-align: center;
+}
+
+.wish-container h2 {
+  font-family: 'Dancing Script', cursive;
+  font-size: 3rem;
+  margin-bottom: 40px;
+  color: #ffd700;
+}
+
+.cake {
+  width: 160px;
+  height: 100px;
+  background: #f4a261;
+  margin: 0 auto 30px auto;
+  position: relative;
+  border-radius: 10px 10px 0 0;
+  cursor: pointer;
+}
+
+.cake-top {
+  width: 100%;
+  height: 30px;
+  background: #e76f51;
+  border-radius: 10px 10px 0 0;
+}
+
+.candle {
+  width: 12px;
+  height: 35px;
+  background: #fff;
+  position: absolute;
+  top: -35px;
+  border-radius: 3px;
+}
+
+.candle-1 { left: 30px; }
+.candle-2 { left: 74px; }
+.candle-3 { left: 118px; }
+
+.flame {
+  width: 12px;
+  height: 18px;
+  background: #ffb703;
+  border-radius: 50% 50% 20% 20%;
+  position: absolute;
+  top: -18px;
+  box-shadow: 0 0 10px #ffb703;
+  animation: flicker 0.6s infinite alternate;
+}
+
+.flame.off {
+  display: none;
+}
+
+@keyframes flicker {
+  from { transform: scale(1); }
+  to { transform: scale(1.15); }
+}* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: #922b37; /* Rouge velours élégant */
+  color: #ffffff;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* Sections Multi-étapes */
+.step {
+  display: none;
+  min-height: 100vh;
+  width: 100vw;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  animation: fadeIn 0.8s ease-in-out forwards;
+}
+
+.step.active {
+  display: flex;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.98); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* ÉTAPE 1 : Passcode & Polaroid */
+.passcode-container {
+  display: flex;
+  gap: 50px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding: 20px;
+}
+
+.polaroid-card {
+  background: white;
+  padding: 15px 15px 25px 15px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+  transform: rotate(-4deg);
+  border-radius: 4px;
+  text-align: center;
+  color: #333;
+}
+
+.polaroid-img img {
+  width: 250px;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 2px;
+}
+
+.polaroid-text {
+  font-family: 'Dancing Script', cursive;
+  font-size: 1.6rem;
+  margin-top: 15px;
+  color: #b22222;
+}
+
+.keypad-card {
+  text-align: center;
+  background: rgba(0, 0, 0, 0.15);
+  padding: 30px;
+  border-radius: 20px;
+  backdrop-filter: blur(5px);
+}
+
+.lock-icon {
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.keypad-card h2 {
+  font-size: 0.9rem;
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+  opacity: 0.9;
+}
+
+.dots-display {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.dots-display .dot {
+  width: 16px;
+  height: 16px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  transition: background 0.2s;
+}
+
+.dots-display .dot.filled {
+  background: #fff;
+}
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  max-width: 240px;
+  margin: 0 auto;
+}
+
+.keypad button {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  font-size: 1.4rem;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.keypad button:active {
+  transform: scale(0.9);
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.hint-text {
+  margin-top: 20px;
+  font-size: 0.8rem;
+  opacity: 0.7;
+}
+
+/* ÉTAPE 2 : Date */
+.date-display h1 {
+  font-size: 5rem;
+  letter-spacing: 5px;
+  font-family: 'Poppins', sans-serif;
+  text-shadow: 0 0 20px rgba(255,255,255,0.5);
+}
+
+/* ÉTAPE 3 : Loading */
+#step-loading {
+  background: #fbf5f3;
+  color: #5a3e3e;
+}
+
+.loading-box {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  text-align: center;
+}
+
+.loading-content h3 {
+  font-family: 'Dancing Script', cursive;
+  font-size: 2rem;
+}
+
+.cake-emoji {
+  font-size: 3rem;
+  margin: 15px 0;
+}
+
+.progress-bar-container {
+  width: 250px;
+  height: 10px;
+  background: #e0d0d0;
+  border-radius: 5px;
+  overflow: hidden;
+  margin-top: 15px;
+}
+
+.progress-bar {
+  width: 0%;
+  height: 100%;
+  background: #8b263e;
+  transition: width 0.1s ease;
+}
+
+/* ÉTAPE 4 : Enveloppe */
+.card-wrapper h2 {
+  font-family: 'Dancing Script', cursive;
+  font-size: 3rem;
+  margin-bottom: 30px;
+}
+
+.envelope {
+  width: 220px;
+  height: 140px;
+  background: #7a1f2b;
+  position: relative;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+  transition: transform 0.3s;
+}
+
+.envelope:hover {
+  transform: translateY(-5px);
+}
+
+.envelope-seal {
+  width: 45px;
+  height: 45px;
+  background: #d4af37;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+/* ÉTAPE 5 : Hero Section */
+.hero-bg {
+  width: 100vw;
+  height: 100vh;
+  background: url('https://images.unsplash.com/photo-1518199266791-5375a83190b7?q=80&w=1200&auto=format&fit=crop') center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.hero-overlay {
+  background: rgba(0, 0, 0, 0.5);
+  padding: 40px;
+  border-radius: 15px;
+  text-align: center;
+  max-width: 600px;
+}
+
+.hero-overlay h1 {
+  font-family: 'Dancing Script', cursive;
+  font-size: 3.5rem;
+  margin: 10px 0;
+}
+
+.btn-read {
+  margin-top: 25px;
+  padding: 12px 25px;
+  border: none;
+  background: #ffffff;
+  color: #333;
+  font-weight: 600;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-read:hover {
+  background: #ffd700;
+}
+
+/* ÉTAPE 6 : Lettre & Galerie */
+.letter-layout {
+  display: flex;
+  gap: 30px;
+  max-width: 900px;
+  padding: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.paper-letter {
+  background: #fff8f0;
+  color: #4a3525;
+  padding: 30px;
+  border-radius: 8px;
+  flex: 1;
+  min-width: 300px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+  font-family: 'Dancing Script', cursive;
+  font-size: 1.4rem;
+  line-height: 1.6;
+}
+
+.paper-letter h3 {
+  font-size: 2.2rem;
+  text-align: center;
+  color: #8b263e;
+  margin-bottom: 20px;
+}
+
+.next-surprise-btn {
+  display: block;
+  margin: 20px auto 0 auto;
+  background: #8b263e;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 20px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.photo-column {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.photo-column img {
+  width: 180px;
+  height: 130px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 4px solid #fff;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* ÉTAPE 7 : Gâteau & Bougies */
+#step-wish {
+  background: #111;
+}
+
+.wish-container {
+  text-align: center;
+}
+
+.wish-container h2 {
+  font-family: 'Dancing Script', cursive;
+  font-size: 3rem;
+  margin-bottom: 40px;
+  color: #ffd700;
+}
+
+.cake {
+  width: 160px;
+  height: 100px;
+  background: #f4a261;
+  margin: 0 auto 30px auto;
+  position: relative;
+  border-radius: 10px 10px 0 0;
+  cursor: pointer;
+}
+
+.cake-top {
+  width: 100%;
+  height: 30px;
+  background: #e76f51;
+  border-radius: 10px 10px 0 0;
+}
+
+.candle {
+  width: 12px;
+  height: 35px;
+  background: #fff;
+  position: absolute;
+  top: -35px;
+  border-radius: 3px;
+}
+
+.candle-1 { left: 30px; }
+.candle-2 { left: 74px; }
+.candle-3 { left: 118px; }
+
+.flame {
+  width: 12px;
+  height: 18px;
+  background: #ffb703;
+  border-radius: 50% 50% 20% 20%;
+  position: absolute;
+  top: -18px;
+  box-shadow: 0 0 10px #ffb703;
+  animation: flicker 0.6s infinite alternate;
+}
+
+.flame.off {
+  display: none;
+}
+
+@keyframes flicker {
+  from { transform: scale(1); }
+  to { transform: scale(1.15); }
+}
+.card-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  
+  /* Agrandi tout le bloc enveloppe + titre proportionnellement */
+  transform: scale(1.4); 
+}
